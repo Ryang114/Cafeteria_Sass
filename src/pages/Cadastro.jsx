@@ -1,4 +1,45 @@
+import { useState } from "react";
+import { Eye } from "lucide-react";
+
 function Cadastro() {
+
+    const [MostrarSenha, SetMostrarSenha] = useState(false);
+    const [MostrarConfirmacaoSenha, SetMostrarConfirmacaoSenha] = useState(false);
+
+    function VerTipoSenha() {
+        if (MostrarSenha === true) {
+            return 'text';
+        }
+        return 'password';
+    }
+
+    function AlterarSenha() {
+        if (MostrarSenha === true) {
+            SetMostrarSenha(false)
+        } else {
+            SetMostrarSenha(true)
+        }
+
+    }
+
+    function VerTipoConfirmacaoSenha() {
+        if (MostrarConfirmacaoSenha === true) {
+            return "text";
+        }
+        return "password";
+    }
+
+    function AlterarSenhaConfirmacao() {
+        if (MostrarConfirmacaoSenha === false) {
+            SetMostrarConfirmacaoSenha(true);
+        } else {
+            SetMostrarConfirmacaoSenha(false);
+        }
+    }
+
+    const TipoSenha = VerTipoSenha();
+    const TipoSenhaConfirmacao = VerTipoConfirmacaoSenha();
+
     return (
         <main className='min-h-screen flex items-center justify-center px-4 py-10'>
             <div className='w-full max-w-md bg-superficie border border-white/10 rounded-3xl p-10'>
@@ -25,13 +66,27 @@ function Cadastro() {
 
                     <div>
                         <label htmlFor="Senha" className='rotulo'>Senha :</label>
-                        <input id='Senha' type="password" placeholder='Minimo 6 caracteres' className='campo_texto' />
+                        <div className="relative">
+                            <input id='Senha' type={TipoSenha} placeholder='Minimo 6 caracteres' className='campo_texto pr-12' />
+
+                            
+                            <button type="button" onClick={AlterarSenha} className='absolute right-4 top-1/2 -translate-y-1/2 text-bege cursor-pointer pr-4'>
+                                <Eye size={20} />
+                            </button>
+                        </div>
                     </div>
 
                     <div>
                         <label htmlFor="Confirmar_Senha" className='rotulo'>Confirmar sua senha :</label>
-                        <input id='Confirmar_Senha' type="password" placeholder='Repita a sua senha' className='campo_texto' />
+                        <div className="relative">
+                            <input id='Confirmar_Senha' type={TipoSenhaConfirmacao} placeholder='Repita a sua senha' className='campo_texto' />
+
+                            <button type="button" onClick={AlterarSenhaConfirmacao} className='absolute right-4 top-1/2 -translate-y-1/2 text-bege cursor-pointer pr-4'>
+                                <Eye size={20} />
+                            </button>
+                        </div>
                     </div>
+
                     <button type="submit" className='botao_dourado'>Criar conta</button>
                 </form>
                 <p className="text-bege text-center mt-8">Já tem conta?{" "}
