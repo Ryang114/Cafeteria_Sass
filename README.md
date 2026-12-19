@@ -1,0 +1,171 @@
+# ☕ Cafena — SaaS para Cafeterias
+
+Sistema web para cafeterias: o cliente escolhe os itens do cardápio, adiciona ao carrinho e **retira no balcão** (sem entrega).
+
+Projeto de estudo e portfólio, construído passo a passo com foco em aprendizado e boas práticas.
+
+> 🚧 **Status:** em desenvolvimento. O andamento detalhado fica no arquivo [`FLUXO.md`](./FLUXO.md).
+
+---
+
+## 📌 Sobre o projeto
+
+- **Autor:** Ryan Gomes Peçanha ([@Ryang114](https://github.com/Ryang114))
+- **Contexto:** projeto de portfólio full stack JavaScript (Estudante de ADS - UNISUAM)
+- **Foco atual:** autenticação (cadastro, login e sessão com JWT)
+- **Próximas fases:** cardápio, carrinho real, pedidos, landing page e painel (serão definidas depois)
+
+---
+
+## 🛠️ Tecnologias
+
+### Frontend
+- React.js + Vite (JavaScript `.jsx`, sem TypeScript)
+- Tailwind CSS
+- React Router
+- Axios / fetch
+
+### Backend
+- Node.js + Express (arquitetura MVC)
+- Prisma ORM
+- MySQL (via XAMPP no início)
+- JWT (autenticação)
+- bcrypt (hash de senhas)
+- dotenv e cors
+
+---
+
+## 📁 Estrutura do repositório
+
+```
+Cafeteria-react/
+  frontend/
+    src/
+      pages/        -> Cadastro.jsx, Login.jsx, Carrinho.jsx, Home.jsx
+      components/   -> só o que se repete entre páginas
+      services/     -> api.js (chamadas ao backend)
+      context/      -> AuthContext.jsx (sessão do usuário)
+      App.jsx       -> rotas
+      main.jsx
+      index.css     -> Tailwind + tokens do tema
+  backend/
+    prisma/
+      schema.prisma -> tabelas e relações (Model)
+      migrations/
+      seed.js
+    src/
+      config/       -> env e instância única do PrismaClient
+      routes/       -> URLs da API
+      controllers/  -> recebem req/res e chamam os services
+      services/     -> regras de negócio + acesso ao Prisma
+      middlewares/  -> auth, validação, tratamento de erro
+      utils/
+      app.js        -> configura o Express
+      server.js     -> sobe o servidor
+    .env            -> NÃO versionado
+  FLUXO.md
+  README.md
+```
+
+**MVC neste projeto:** Model = `schema.prisma` + services · Controller = controllers · View = o JSON da API (a "tela" é o React).
+
+---
+
+## 🎨 Design
+
+Estilo **simples e polido**: poucas peças, paleta coesa, tipografia com contraste e espaçamento generoso.
+
+| Item | Valor (estimado do mockup) |
+|---|---|
+| Fundo principal | `~#14100d` (marrom quase preto) |
+| Fundo alternado | `~#1c1713` |
+| Destaque (dourado) | `~#d3ad7f` |
+| Texto principal | `~#f5ede3` (creme) |
+| Títulos | Fraunces (serifa) |
+| Corpo | DM Sans |
+
+Cores e fontes ficam como **tokens no tema do Tailwind**, nunca como valores soltos nas páginas.
+
+---
+
+## ✅ Regras de negócio (autenticação)
+
+**Usuário:** `nome`, `email` (único), `senha` (hash com bcrypt), `criado_em`.
+
+- **Cadastro:** valida campos obrigatórios, formato de e-mail, tamanho mínimo da senha e confirmação de senha. E-mail já cadastrado retorna erro `409`.
+- **Login:** confere e-mail e senha. Em caso de erro, mensagem genérica: "e-mail ou senha inválidos". Sucesso devolve token JWT e dados básicos do usuário (sem senha).
+- **Sessão:** o front guarda o token e usa para acessar a página protegida. Sem token válido, volta para o login.
+
+**Já definido para depois:** retirada somente no balcão; desconto calculado no backend por `round((1 - preco / preco_antigo) * 100)`; categorias Quentes, Gelados e Doces.
+
+---
+
+## 🗺️ Fluxo de desenvolvimento
+
+- [ ] 1. Front do Cadastro (`pages/Cadastro.jsx`)
+- [ ] 2. Front do Login (`pages/Login.jsx`), com link "Não tenho cadastro"
+- [ ] 3. Teste de navegação Login → Cadastro
+- [ ] 4. Backend e banco do Cadastro (Express + Prisma + MySQL) e conexão com o front
+- [ ] 5. Backend do Login (verificar senha, gerar JWT) e conexão com o front
+- [ ] 6. Página provisória `Carrinho.jsx` ("Parabéns, [nome], você logou!")
+
+Detalhes, decisões e próximos passos: [`FLUXO.md`](./FLUXO.md).
+
+---
+
+## 🚀 Como rodar o projeto
+
+> Esta seção será completada conforme cada etapa for concluída.
+
+### Pré-requisitos
+- Node.js
+- Git
+- XAMPP (MySQL ligado)
+
+### Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+### Backend
+```bash
+cd backend
+npm install
+npx prisma migrate dev
+npm run dev
+```
+
+### Variáveis de ambiente (`backend/.env`)
+```env
+DATABASE_URL="mysql://root:@localhost:3306/cafena"
+JWT_SECRET="troque-por-um-segredo-forte"
+PORT=3333
+```
+
+> ⚠️ Nunca commite o arquivo `.env`.
+
+---
+
+## 📐 Padrões de código
+
+- Sem arrow functions: sempre `function nome() {}`, inclusive em callbacks (`.map(function (item) { ... })`).
+- Campos, models e colunas em **português, sem `ç` e sem acento** (`nome`, `email`, `senha`, `criado_em`).
+- Frontend enxuto: JSX direto na página; componente só quando o mesmo bloco aparece em 2+ páginas ou a página passa de ~200 linhas.
+- Estilos repetidos via `@apply` no `index.css`, com nomes em snake_case (`botao_dourado`, `campo_texto`).
+
+---
+
+## 🔒 Segurança
+
+- `.env` nunca vai para o GitHub
+- Senha sempre com hash (bcrypt)
+- A senha nunca é devolvida pela API
+- Toda entrada é validada no servidor
+
+---
+
+## 📄 Licença
+
+Projeto de estudo e portfólio.
