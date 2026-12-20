@@ -69,7 +69,7 @@ function Cadastro() {
                         <div className="relative">
                             <input id='Senha' type={TipoSenha} placeholder='Minimo 6 caracteres' className='campo_texto pr-12' />
 
-                            
+
                             <button type="button" onClick={AlterarSenha} className='absolute right-4 top-1/2 -translate-y-1/2 text-bege cursor-pointer pr-4'>
                                 <Eye size={20} />
                             </button>
