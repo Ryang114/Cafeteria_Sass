@@ -30,7 +30,7 @@ function Login() {
                 <p className="font-titulo text-3xl font-bold text-dourado text-center">Cafena</p>
                 <h1 className='font-titulo text-4xl font-bold text-center mt-6'>
                     Bem vindo {" "}
-                    <span className='text-dourado'>de volta</span>
+                    <span className='text-dourado'>de volta</span>k
                 </h1>
                 <p className='text-bege text-center mt-3'>
                     Entre para pedir seu cafe e retire no balcão.
